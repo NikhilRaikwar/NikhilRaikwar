@@ -4,7 +4,7 @@
 
 ### Software Engineer · Applied AI & Agent Systems · AI-Native Product Engineering
 
-📍 Sagar, Madhya Pradesh, India &nbsp;|&nbsp; 🚀 Shipping AI products end to end &nbsp;|&nbsp; 🏆 4x Hackathon Winner
+📍 Sagar, Madhya Pradesh, India &nbsp;|&nbsp; 🚀 Shipping AI products end to end &nbsp;|&nbsp; 🏆 4 hackathon results
 
 [![Portfolio](https://img.shields.io/badge/-nikhilraikwar.me-111111?style=flat-square&logo=vercel&logoColor=white)](https://nikhilraikwar.me)
 [![LinkedIn](https://img.shields.io/badge/-LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nikhilraikwar16/)
@@ -24,36 +24,35 @@ My strongest work sits at the boundary between **probabilistic models and determ
 
 I use **Claude Code, Codex, and Cursor** as primary development tools for implementation, debugging, refactoring, repository exploration, and test generation. I still own the architecture and manually review the parts that cross trust, state, security, and execution boundaries before shipping.
 
-**Current focus:** applied AI · agent systems · AI product engineering · fintech/payments · reliable LLM workflows
+**Current focus:** applied AI · agent systems · MCP · RAG · evals · AI product engineering · fintech/payments · reliable LLM workflows
 
-> **4x Hackathon Winner** · **BuidlGuidl Batch #23** · Built and deployed products across AI, fintech, EVM, Sui, Solana, Flare, XRPL, Mezo, Somnia, and Uniswap.
+> **4 hackathon results** · **BuidlGuidl Batch #23** · Built and deployed products across AI, fintech, EVM, Sui, Solana, Flare, XRPL, Mezo, Somnia, and Uniswap.
 
 ---
 
 ## Featured AI Projects
 
-### [PlanProof](https://github.com/NikhilRaikwar/PlanProof) · [Live](https://planproof.nikhilraikwar.me) · [Demo](https://planproof.nikhilraikwar.me/demo)
+### [PlanProof](https://github.com/NikhilRaikwar/PlanProof) · [Live](https://planproof-git-cursor-free-portfo-3a5984-nikhilraikwars-projects.vercel.app)
 
 **Deterministic execution firewall for AI coding agents.**
 
-Verifies AI-generated engineering plans against live GitHub repository state using strict AST static analysis, runtime preflight checks, and deterministic evidence rules before high-consequence code changes execute.
+Checks an engineering plan against repository evidence. The model may suggest what to inspect. Deterministic tools and a gate decide what is true, on a fixed 27-case evaluation set.
 
-- **Dual-Model Verification Architecture:** Claude 3.5 Sonnet performs structural and semantic analysis while GPT-4o-mini runs bounded adversarial validation; deterministic software engines retain final authority over run pass/fail decisions
-- **Deterministic AST & Tree-Sitter Grounding:** Cross-checks proposed diffs against repository ASTs, imports, exported call graphs, and file boundaries with zero model hallucinations allowed
-- **Async Distributed Pipeline:** FastAPI orchestration with Dramatiq worker pools on Google Cloud Run, Redis Memorystore task queues, and MongoDB Atlas ACID-isolated run telemetry
-- **Enterprise-Grade Security:** GitHub App signed webhook auth (RSA-SHA256), host-only strict cookies, token bucket rate limiting (10 runs/min), concurrent project run caps, and zero plain-text secret storage
+- **Model plus gate:** LangGraph runs the check. Gemini 2.5 Flash is the primary model and GPT-4o-mini is the fallback. Deterministic tools retain authority over what counts as evidence. The 27-case set has no published pass rate.
+- **Evidence grounding:** Python symbols come from the AST and TypeScript from a lexical scan, with path, line range, and file hash on each evidence row. Tree-sitter symbol graphs are on the roadmap.
+- **Runtime:** Next.js on Vercel, FastAPI with an inline worker, and MongoDB Atlas. The earlier Cloud Run, Dramatiq, and Redis deployment is offline.
+- **Access controls:** bearer sessions, an origin allowlist, and default run quotas. GitHub App installs stay off until app credentials are set. Secrets stay in the host environment.
 
 ![Python](https://img.shields.io/badge/-Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![Next.js](https://img.shields.io/badge/-Next.js%2015-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![Next.js](https://img.shields.io/badge/-Next.js%2016-000000?style=flat-square&logo=nextdotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Claude 3.5 Sonnet](https://img.shields.io/badge/-Claude%203.5%20Sonnet-D97757?style=flat-square&logo=anthropic&logoColor=white)
+![LangGraph](https://img.shields.io/badge/-LangGraph-111111?style=flat-square)
+![Gemini](https://img.shields.io/badge/-Gemini%202.5%20Flash-8E75B2?style=flat-square)
 ![OpenAI](https://img.shields.io/badge/-GPT--4o--mini-412991?style=flat-square&logo=openai&logoColor=white)
-![Google Cloud Run](https://img.shields.io/badge/-Cloud%20Run-4285F4?style=flat-square&logo=googlecloud&logoColor=white)
-![Dramatiq](https://img.shields.io/badge/-Dramatiq-EE4C2C?style=flat-square)
-![Redis](https://img.shields.io/badge/-Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
+![Vercel](https://img.shields.io/badge/-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
 ![MongoDB Atlas](https://img.shields.io/badge/-MongoDB%20Atlas-47A248?style=flat-square&logo=mongodb&logoColor=white)
-![OpenTelemetry](https://img.shields.io/badge/-OpenTelemetry-425CC7?style=flat-square&logo=opentelemetry&logoColor=white)
+![Eval set](https://img.shields.io/badge/-27--case%20eval%20set-7C3AED?style=flat-square)
 ![GitHub App API](https://img.shields.io/badge/-GitHub%20App-181717?style=flat-square&logo=github&logoColor=white)
 
 ---
@@ -113,6 +112,7 @@ Turns brand documents into reusable structured knowledge cards, then uses retrie
 - Evidence-backed Q&A with source references
 - Ogilvy-principle copy scoring and rewrite workflow
 - Supabase/PostgreSQL state, authentication, row-level security, and usage/cost tracking
+- Hybrid retrieval: chunking, pgvector embeddings in PostgreSQL, vector plus keyword search, and cited answers only. 90.5% Recall@5 on its eval set
 
 ![Next.js](https://img.shields.io/badge/-Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
@@ -120,6 +120,7 @@ Turns brand documents into reusable structured knowledge cards, then uses retrie
 ![GPT-4o-mini](https://img.shields.io/badge/-GPT--4o--mini-412991?style=flat-square&logo=openai&logoColor=white)
 ![Supabase](https://img.shields.io/badge/-Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/-PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![pgvector](https://img.shields.io/badge/-pgvector-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 
 ---
 
@@ -188,9 +189,9 @@ Research, validation, skeptic, and judge stages operate over public evidence wit
 
 ### More shipped work
 
-- **[SmartOnBoard](https://github.com/NikhilRaikwar/SmartOnBoard)** — repository-aware developer onboarding with Python, Flask, IBM watsonx.ai, and GitHub analysis.
+- **[SmartOnBoard](https://github.com/NikhilRaikwar/SmartOnBoard)** · [Live](https://smart-on-board.vercel.app) — repository-aware onboarding. A deterministic scan grounds languages, entry points, and config, and a tool-calling agent answers from the codebase with citations.
 - **[RiskShield](https://github.com/NikhilRaikwar/riskshield-v4-hook)** — Uniswap v4 impermanent-loss insurance hook built through the Atrium Academy × Uniswap Foundation Hook Incubator, Cohort 9.
-- **[MezoPay](https://github.com/NikhilRaikwar/MezoPay)** — username-based MUSD payments on Mezo. 🏆 **Winner, Encode Mezo 2026**
+- **[MezoPay](https://github.com/NikhilRaikwar/MezoPay)** — username-based MUSD payments on Mezo. 🏆 **2nd place, Mezo Hackathon II**
 - **[Aelys](https://github.com/NikhilRaikwar/Aelys)** — AI copilot routing wallet/NFT analytics across bitsCrunch APIs.
 
 ---
@@ -215,6 +216,8 @@ Deploy, exercise the real workflow, inspect what breaks
 
 I prefer using the LLM for **ambiguity, language, planning, and interpretation**, while deterministic software owns **permissions, state transitions, validation, and high-consequence execution**.
 
+Day to day with Cursor, Codex, and Claude Code: the agent proposes, deterministic checks verify, and I ship what passes.
+
 ---
 
 ## Technical Stack
@@ -233,6 +236,9 @@ I prefer using the LLM for **ambiguity, language, planning, and interpretation**
 ![Deterministic Guardrails](https://img.shields.io/badge/-Deterministic%20Guardrails-DC2626?style=flat-square)
 ![AST Code Verification](https://img.shields.io/badge/-AST%20Code%20Verification-10B981?style=flat-square)
 ![Failure-Mode Testing](https://img.shields.io/badge/-Failure--Mode%20Testing-92400E?style=flat-square)
+![MCP](https://img.shields.io/badge/-MCP-0F766E?style=flat-square)
+![RAG](https://img.shields.io/badge/-RAG-1D4ED8?style=flat-square)
+![Evals](https://img.shields.io/badge/-Evals-7C3AED?style=flat-square)
 
 ### Backend & Distributed Systems
 
@@ -242,6 +248,7 @@ I prefer using the LLM for **ambiguity, language, planning, and interpretation**
 ![Redis Memorystore](https://img.shields.io/badge/-Redis%20Memorystore-DC382D?style=flat-square&logo=redis&logoColor=white)
 ![MongoDB Atlas](https://img.shields.io/badge/-MongoDB%20Atlas-47A248?style=flat-square&logo=mongodb&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/-PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![pgvector](https://img.shields.io/badge/-pgvector-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 ![SQLite](https://img.shields.io/badge/-SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
 ![Node.js](https://img.shields.io/badge/-Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
 ![Express](https://img.shields.io/badge/-Express-000000?style=flat-square&logo=express&logoColor=white)
@@ -253,7 +260,7 @@ I prefer using the LLM for **ambiguity, language, planning, and interpretation**
 ![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/-JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 ![React](https://img.shields.io/badge/-React-61DAFB?style=flat-square&logo=react&logoColor=black)
-![Next.js](https://img.shields.io/badge/-Next.js%2015-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![Next.js](https://img.shields.io/badge/-Next.js%2016-000000?style=flat-square&logo=nextdotjs&logoColor=white)
 ![TanStack Start](https://img.shields.io/badge/-TanStack%20Start-FF4154?style=flat-square)
 ![Tailwind CSS](https://img.shields.io/badge/-Tailwind%20CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
 ![Zod](https://img.shields.io/badge/-Zod-3E67B1?style=flat-square&logo=zod&logoColor=white)
@@ -295,7 +302,7 @@ I prefer using the LLM for **ambiguity, language, planning, and interpretation**
 
 | | |
 |---|---|
-| 🥇 | **4x Hackathon Winner** — Encode Mezo 2026 · ETH HackMoney 2026 · bitsCrunch × AI Builders (Best AI LLM Integration) · bitsCrunch Unique Implementation |
+| 🥇 | **4 hackathon results** — 2nd place, Mezo Hackathon II · ENS category, ETH HackMoney 2026 · bitsCrunch × AI Builders (Best AI LLM Integration) · Amazing UX/UI, bitsCrunch Hackathon |
 | 🛠️ | Built **RiskShield** through Atrium Academy × Uniswap Foundation Hook Incubator, Cohort 9 |
 | 🔐 | Completed the **Rektoff × Solana Foundation Rust Security Bootcamp** |
 | 🌍 | **BuidlGuidl Batch #23** graduate — built an on-chain developer directory using The Graph |
@@ -304,11 +311,25 @@ I prefer using the LLM for **ambiguity, language, planning, and interpretation**
 
 ## Builder Experience
 
-**Independent Applied AI & Full-Stack Developer** · Remote · *Jan 2024 – Present*  
-Building and deploying self-directed AI and full-stack products across agent workflows, APIs, SQL-backed state, fintech/payments, and Web3 systems.
+**Independent Applied AI Engineer** · Remote · *Jan 2024 – Present*  
+Building and deploying self-directed AI and full-stack products across agent workflows, APIs, SQL-backed state, fintech/payments, and Web3 systems. Available to join immediately. Open to remote Applied AI, full-stack AI, and AI agent roles, and to AI products for clients worldwide.
+
+**Frontend Developer — ByteMakers** · Remote, full-time · *Mar 2023 – Jan 2024*  
+Frontend engineering before the move into applied AI.
+
+**B.Tech, Computer Science and Engineering (IoT & Cyber Security)** — Lakshmi Narain College of Technology · *Graduated June 2026*
 
 **BuidlGuidl — Web3 Builder, Batch #23** · Remote · *Dec 2025 – Jan 2026*  
 Built an on-chain developer directory using The Graph and worked through deployment/debugging issues across Vercel and Arbitrum.
+
+---
+
+## Open Source
+
+- **[IntelOwl #3232](https://github.com/intelowlproject/IntelOwl/pull/3232)** — replaced DNS0 analyzers with DNS4EU. Merged.
+- **[IntelOwl #3247](https://github.com/intelowlproject/IntelOwl/pull/3247)** — updated the PhishStats base URL. Merged.
+- **[IntelOwl #3275](https://github.com/intelowlproject/IntelOwl/pull/3275)** and **[#3292](https://github.com/intelowlproject/IntelOwl/pull/3292)** — PostgreSQL 16 to 18 upgrade with an isolated `postgres_data_v18` volume and a [12-step migration guide](https://github.com/intelowlproject/docs/pull/51), closing [#3272](https://github.com/intelowlproject/IntelOwl/issues/3272). Both code pull requests were merged and later reverted. The upgrade is not part of a published IntelOwl release.
+- **[HiperHealth #134](https://github.com/opencarestack/hiperhealth/pull/134)** — refactored the patient-view dashboard into tabs and fixed a data mismatch. Merged.
 
 ---
 
@@ -320,9 +341,9 @@ Built an on-chain developer directory using The Graph and worked through deploym
 
 <div align="center">
 
-### Open to Applied AI · AI Product · Agent Engineering · AI-Native Software · Forward Deployed AI roles
+### Open to Applied AI · AI Product · Agent Engineering · AI-Native Software · Forward Deployed AI · Full-stack AI · AI Agent roles
 
-I like roles where I can own a real outcome, use AI tools aggressively, and still be accountable for the system that ships.
+I like roles where I can own a real outcome, use AI tools aggressively, and still be accountable for the system that ships. Available to join immediately, including AI products for clients worldwide.
 
 [**Portfolio**](https://nikhilraikwar.me) · [**GitHub**](https://github.com/NikhilRaikwar) · [**LinkedIn**](https://www.linkedin.com/in/nikhilraikwar16/) · [**Email**](mailto:raikwarnikhil80@gmail.com)
 
